@@ -15,7 +15,7 @@ RESOURCE_COLORS = {
 }
 
 
-def run_viewer(world: World, policy: RandomPolicy | SurvivalPolicy, steps_per_second: int) -> None:
+def run_viewer(world: World, policy, steps_per_second: int) -> None:
     try:
         import pygame
     except ImportError as exc:
@@ -27,7 +27,7 @@ def run_viewer(world: World, policy: RandomPolicy | SurvivalPolicy, steps_per_se
         map_h = world.config.height * cell
         panel_w = 260
         screen = pygame.display.set_mode((map_w + panel_w, max(map_h, 540)))
-        pygame.display.set_caption("Emergentia | Phase 2 - Survival laboratory")
+        pygame.display.set_caption("Emergentia | Phase 3 - Neural laboratory")
         font = pygame.font.SysFont("consolas", 16)
         heading = pygame.font.SysFont("consolas", 22, bold=True)
         clock = pygame.time.Clock()
@@ -83,7 +83,7 @@ def run_viewer(world: World, policy: RandomPolicy | SurvivalPolicy, steps_per_se
                 screen.blit((heading if big else font).render(text, True, color), (map_w + 12, y))
             metrics = world.metrics()
             text_line("EMERGENTIA", 10, big=True)
-            text_line("Random baseline" if isinstance(policy, RandomPolicy) else "Survival benchmark", 39)
+            text_line("Random baseline" if isinstance(policy, RandomPolicy) else "Survival benchmark" if isinstance(policy, SurvivalPolicy) else "Neural policy", 39)
             text_line(f"Tick: {world.tick}", 65)
             text_line(f"Population: {metrics['population']}", 85)
             text_line(f"Speed: {steps_per_second}/s", 105)
