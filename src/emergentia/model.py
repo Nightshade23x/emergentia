@@ -1,0 +1,84 @@
+from dataclasses import dataclass, field
+from enum import Enum
+
+Position = tuple[int, int]
+
+
+class Resource(str, Enum):
+    FOOD = "food"
+    WOOD = "wood"
+    STONE = "stone"
+
+
+class Terrain(str, Enum):
+    GRASS = "grass"
+    FOREST = "forest"
+    ROCK = "rock"
+    WATER = "water"
+
+
+class Action(str, Enum):
+    WAIT = "wait"
+    NORTH = "north"
+    SOUTH = "south"
+    WEST = "west"
+    EAST = "east"
+    GATHER = "gather"
+
+
+MOVEMENT = {
+    Action.NORTH: (0, -1),
+    Action.SOUTH: (0, 1),
+    Action.WEST: (-1, 0),
+    Action.EAST: (1, 0),
+}
+
+
+@dataclass(frozen=True)
+class WorldConfig:
+    width: int = 32
+    height: int = 24
+    population: int = 20
+    seed: int = 42
+    food_regrowth_interval: int = 10
+    food_capacity: int = 5
+    wood_capacity: int = 8
+    stone_capacity: int = 8
+
+    def __post_init__(self):
+        if self.width < 5 or self.height < 5:
+            raise ValueError("World dimensions must be at least 5 x 5")
+        if self.population < 1:
+            raise ValueError("Population must be positive")
+        if self.food_regrowth_interval < 1:
+            raise ValueError("Regrowth interval must be positive")
+        if min(self.food_capacity, self.wood_capacity, self.stone_capacity) < 1:
+            raise ValueError("Resource capacities must be positive")
+        if self.population > self.width * self.height - (self.width * self.height) // 10:
+            raise ValueError("Population exceeds walkable tiles")
+
+
+@dataclass
+class Tile:
+    terrain: Terrain
+    resource: Resource | None = None
+    quantity: int = 0
+    capacity: int = 0
+
+
+@dataclass
+class Agent:
+    id: int
+    position: Position
+    inventory: dict[Resource, int] = field(
+        default_factory=lambda: {resource: 0 for resource in Resource}
+    )
+
+
+@dataclass(frozen=True)
+class StepResult:
+    tick: int
+    moved: int
+    blocked: int
+    gathered: dict[Resource, int]
+    regrown_food: int
