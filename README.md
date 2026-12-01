@@ -2,7 +2,7 @@
 
 An experimental artificial society simulator for studying emergent economic and social behaviour using multi-agent reinforcement learning.
 
-Phase 1 implements a seeded grid world, simultaneous agent movement, gathering, food regrowth, a random baseline policy and a live viewer. No neural network, economy or survival incentives have been implemented yet.
+Phase 2 adds hunger, energy, health, death, consumption and a rule-based survival benchmark. Neural learning and economic interactions are planned, not implemented.
 
 ## Setup
 
@@ -10,10 +10,17 @@ Phase 1 implements a seeded grid world, simultaneous agent movement, gathering, 
 py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -e ".[dev,view]"
 .\.venv\Scripts\python.exe -m pytest -q
-.\.venv\Scripts\python.exe -m emergentia --seed 42 --steps 200
-.\.venv\Scripts\python.exe -m emergentia --seed 42 --render
 ```
 
-Viewer: Space pauses/resumes; N advances one tick while paused; arrow keys adjust speed; click an agent to inspect its inventory; Esc closes.
+## Run
 
-See [Phase 1 design](docs/phase-01.md).
+```powershell
+python -m emergentia --policy random --steps 500
+python -m emergentia --policy survival --steps 500
+python -m emergentia --policy survival --render
+python scripts/compare_survival.py
+```
+
+Viewer: Space pauses/resumes; N advances one tick while paused; arrows adjust speed; click an agent to inspect it; Esc closes. Use `--no-survival` for the original random world.
+
+See [Phase 1](docs/phase-01.md) and [Phase 2](docs/phase-02.md).

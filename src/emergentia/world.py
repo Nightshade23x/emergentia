@@ -38,6 +38,10 @@ class World:
             self.agents[agent_id] = Agent(agent_id, pos)
         self.total_gathered = {resource: 0 for resource in Resource}
         self.total_regrown_food = 0
+        self.total_consumed_food = 0
+        self.total_deaths = 0
+        self.lost_inventory = {resource: 0 for resource in Resource}
+        self.death_ages: list[int] = []
 
     def is_walkable(self, pos: Position) -> bool:
         return pos in self.tiles and self.tiles[pos].terrain != Terrain.WATER
@@ -85,6 +89,38 @@ class World:
                 agent.inventory[tile.resource] += 1
                 gathered[tile.resource] += 1
                 self.total_gathered[tile.resource] += 1
+        consumed = 0
+        deaths = []
+        if self.config.survival:
+            cfg = self.config
+            for agent_id, agent in self.agents.items():
+                action = actions.get(agent_id, Action.WAIT)
+                agent.age += 1
+                agent.hunger = min(100, agent.hunger + cfg.hunger_rate)
+                if action in MOVEMENT:
+                    agent.energy = max(0, agent.energy - cfg.move_energy_cost)
+                elif action == Action.GATHER:
+                    agent.energy = max(0, agent.energy - cfg.gather_energy_cost)
+                elif action == Action.REST:
+                    agent.energy = min(100, agent.energy + cfg.rest_energy_gain)
+                elif action == Action.EAT and agent.inventory[Resource.FOOD] > 0:
+                    agent.inventory[Resource.FOOD] -= 1
+                    agent.hunger = max(0, agent.hunger - cfg.food_hunger_relief)
+                    consumed += 1
+                damage = (cfg.starvation_damage if agent.hunger == 100 else 0)
+                damage += cfg.exhaustion_damage if agent.energy == 0 else 0
+                agent.health = max(0, agent.health - damage)
+                if damage == 0 and agent.hunger <= 30 and agent.energy >= 50:
+                    agent.health = min(100, agent.health + 1)
+                if agent.health == 0:
+                    deaths.append(agent_id)
+            for agent_id in deaths:
+                agent = self.agents.pop(agent_id)
+                self.death_ages.append(agent.age)
+                for r in Resource:
+                    self.lost_inventory[r] += agent.inventory[r]
+            self.total_consumed_food += consumed
+            self.total_deaths += len(deaths)
         self.tick += 1
         regrown = 0
         if self.tick % self.config.food_regrowth_interval == 0:
@@ -93,9 +129,10 @@ class World:
                     tile.quantity += 1
                     regrown += 1
         self.total_regrown_food += regrown
-        return StepResult(self.tick, moved, blocked, gathered, regrown)
+        return StepResult(self.tick, moved, blocked, gathered, regrown, consumed, tuple(deaths))
 
     def metrics(self) -> dict:
+        n = len(self.agents)
         return {
             "tick": self.tick,
             "population": len(self.agents),
@@ -108,4 +145,14 @@ class World:
             },
             "total_gathered": {r.value: self.total_gathered[r] for r in Resource},
             "total_regrown_food": self.total_regrown_food,
+            "survival_enabled": self.config.survival,
+            "initial_population": self.config.population,
+            "deaths": self.total_deaths,
+            "survival_fraction": n / self.config.population,
+            "total_consumed_food": self.total_consumed_food,
+            "lost_inventory": {r.value: self.lost_inventory[r] for r in Resource},
+            "mean_health": round(sum(a.health for a in self.agents.values()) / n, 2) if n else None,
+            "mean_hunger": round(sum(a.hunger for a in self.agents.values()) / n, 2) if n else None,
+            "mean_energy": round(sum(a.energy for a in self.agents.values()) / n, 2) if n else None,
+            "mean_lifetime_so_far": round((sum(self.death_ages) + sum(a.age for a in self.agents.values())) / self.config.population, 2),
         }

@@ -1,5 +1,5 @@
 from .model import Resource, Terrain
-from .policies import RandomPolicy
+from .policies import RandomPolicy, SurvivalPolicy
 from .world import World
 
 COLORS = {
@@ -15,7 +15,7 @@ RESOURCE_COLORS = {
 }
 
 
-def run_viewer(world: World, policy: RandomPolicy, steps_per_second: int) -> None:
+def run_viewer(world: World, policy: RandomPolicy | SurvivalPolicy, steps_per_second: int) -> None:
     try:
         import pygame
     except ImportError as exc:
@@ -26,8 +26,8 @@ def run_viewer(world: World, policy: RandomPolicy, steps_per_second: int) -> Non
         map_w = world.config.width * cell
         map_h = world.config.height * cell
         panel_w = 260
-        screen = pygame.display.set_mode((map_w + panel_w, max(map_h, 340)))
-        pygame.display.set_caption("Emergentia | Phase 1 - World laboratory")
+        screen = pygame.display.set_mode((map_w + panel_w, max(map_h, 540)))
+        pygame.display.set_caption("Emergentia | Phase 2 - Survival laboratory")
         font = pygame.font.SysFont("consolas", 16)
         heading = pygame.font.SysFont("consolas", 22, bold=True)
         clock = pygame.time.Clock()
@@ -47,7 +47,7 @@ def run_viewer(world: World, policy: RandomPolicy, steps_per_second: int) -> Non
                         paused = not paused
                         accumulator = 0.0
                     elif event.key == pygame.K_n and paused:
-                        world.step(policy.actions(world.agents))
+                        world.step(policy.choose_actions(world))
                     elif event.key in (pygame.K_UP, pygame.K_RIGHT):
                         steps_per_second = min(120, steps_per_second + 5)
                     elif event.key in (pygame.K_DOWN, pygame.K_LEFT):
@@ -61,7 +61,7 @@ def run_viewer(world: World, policy: RandomPolicy, steps_per_second: int) -> Non
             if not paused:
                 accumulator += dt * steps_per_second
                 while accumulator >= 1:
-                    world.step(policy.actions(world.agents))
+                    world.step(policy.choose_actions(world))
                     accumulator -= 1
             screen.fill((17, 24, 31))
             for (x, y), tile in world.tiles.items():
@@ -75,27 +75,37 @@ def run_viewer(world: World, policy: RandomPolicy, steps_per_second: int) -> Non
                 x, y = a.position
                 center = (x * cell + cell // 2, y * cell + cell // 2)
                 radius = max(2, cell // 3)
-                pygame.draw.circle(screen, (92, 178, 248), center, radius)
+                color = (92, 178, 248) if a.health >= 70 else (255, 170, 55) if a.health >= 35 else (240, 75, 75)
+                pygame.draw.circle(screen, color, center, radius)
                 if selected == a.id:
                     pygame.draw.circle(screen, (255, 255, 255), center, radius + 2, 2)
             def text_line(text, y, color=(218, 228, 238), big=False):
                 screen.blit((heading if big else font).render(text, True, color), (map_w + 12, y))
             metrics = world.metrics()
             text_line("EMERGENTIA", 10, big=True)
-            text_line("Random baseline", 39)
+            text_line("Random baseline" if isinstance(policy, RandomPolicy) else "Survival benchmark", 39)
             text_line(f"Tick: {world.tick}", 65)
             text_line(f"Population: {metrics['population']}", 85)
             text_line(f"Speed: {steps_per_second}/s", 105)
-            text_line("PAUSED" if paused else "RUNNING", 125, (229, 193, 81))
+            text_line("EXTINCT" if not world.agents else "PAUSED" if paused else "RUNNING", 125, (229, 193, 81))
             for i, r in enumerate(Resource):
                 text_line(f"{r.value.title()}: {metrics['agent_inventory'][r.value]}", 155 + i * 20, RESOURCE_COLORS[r])
-            text_line("Space pause | N step", 225)
-            text_line("Arrows change speed", 245)
-            text_line("Click an agent", 265)
-            if selected is not None:
+            text_line(f"Deaths: {metrics['deaths']}", 225)
+            text_line(f"Food eaten: {metrics['total_consumed_food']}", 245)
+            for i, key in enumerate(("mean_health", "mean_hunger", "mean_energy")):
+                text_line(f"{key[5:].title()} avg: {metrics[key]}", 265 + 20*i)
+            text_line("Space pause | N step", 333)
+            text_line("Arrows change speed", 353)
+            text_line("Click an agent", 373)
+            if selected in world.agents:
                 a = world.agents[selected]
-                text_line(f"Agent {a.id} at {a.position}", 288)
-                text_line(" / ".join(f"{r.value[0].upper()}:{a.inventory[r]}" for r in Resource), 310)
+                text_line(f"Agent {a.id} at {a.position}", 402)
+                text_line(" / ".join(f"{r.value[0].upper()}:{a.inventory[r]}" for r in Resource), 422)
+                text_line(f"Health: {a.health}  Age: {a.age}", 442)
+                text_line(f"Hunger: {a.hunger}", 462)
+                text_line(f"Energy: {a.energy}", 482)
+            elif selected is not None:
+                text_line(f"Agent {selected}: deceased", 402)
             pygame.display.flip()
     finally:
         pygame.quit()

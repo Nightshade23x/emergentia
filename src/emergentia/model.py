@@ -24,6 +24,8 @@ class Action(str, Enum):
     WEST = "west"
     EAST = "east"
     GATHER = "gather"
+    EAT = "eat"
+    REST = "rest"
 
 
 MOVEMENT = {
@@ -44,8 +46,20 @@ class WorldConfig:
     food_capacity: int = 5
     wood_capacity: int = 8
     stone_capacity: int = 8
+    survival: bool = True
+    hunger_rate: int = 1
+    food_hunger_relief: int = 30
+    move_energy_cost: int = 2
+    gather_energy_cost: int = 3
+    rest_energy_gain: int = 6
+    starvation_damage: int = 4
+    exhaustion_damage: int = 2
 
     def __post_init__(self):
+        if min(self.hunger_rate, self.food_hunger_relief, self.move_energy_cost,
+               self.gather_energy_cost, self.rest_energy_gain, self.starvation_damage,
+               self.exhaustion_damage) < 1:
+            raise ValueError("Survival parameters must be positive")
         if self.width < 5 or self.height < 5:
             raise ValueError("World dimensions must be at least 5 x 5")
         if self.population < 1:
@@ -74,6 +88,11 @@ class Agent:
         default_factory=lambda: {resource: 0 for resource in Resource}
     )
 
+    health: int = 100
+    hunger: int = 0
+    energy: int = 100
+    age: int = 0
+
 
 @dataclass(frozen=True)
 class StepResult:
@@ -82,3 +101,5 @@ class StepResult:
     blocked: int
     gathered: dict[Resource, int]
     regrown_food: int
+    consumed_food: int = 0
+    deaths: tuple[int, ...] = ()

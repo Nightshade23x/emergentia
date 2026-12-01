@@ -6,7 +6,7 @@ from emergentia.world import World
 
 
 def small_world(**kwargs):
-    world = World(WorldConfig(width=5, height=5, population=2, **kwargs))
+    world = World(WorldConfig(width=5, height=5, population=2, survival=False, **kwargs))
     for pos in world.tiles:
         world.tiles[pos] = Tile(Terrain.GRASS)
     world.agents[0].position = (1, 2)
@@ -15,11 +15,11 @@ def small_world(**kwargs):
 
 
 def test_seed_reproducibility():
-    cfg = WorldConfig(seed=13)
+    cfg = WorldConfig(seed=13, survival=False)
     a, b = World(cfg), World(cfg)
     pa, pb = RandomPolicy(14), RandomPolicy(14)
     for _ in range(100):
-        assert a.step(pa.actions(a.agents)) == b.step(pb.actions(b.agents))
+        assert a.step(pa.choose_actions(a)) == b.step(pb.choose_actions(b))
     assert a.tiles == b.tiles
     assert a.agents == b.agents
     assert a.metrics() == b.metrics()
@@ -87,11 +87,11 @@ def test_food_regrows_to_capacity_only():
 
 
 def test_resource_accounting_and_positions_over_long_run():
-    w = World(WorldConfig(population=40, seed=3))
+    w = World(WorldConfig(population=40, seed=3, survival=False))
     p = RandomPolicy(4)
     initial = w.metrics()["world_resources"]
     for _ in range(500):
-        w.step(p.actions(w.agents))
+        w.step(p.choose_actions(w))
     m = w.metrics()
     for r in Resource:
         extra = m["total_regrown_food"] if r == Resource.FOOD else 0
