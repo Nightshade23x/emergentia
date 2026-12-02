@@ -26,8 +26,8 @@ def run_viewer(world: World, policy, steps_per_second: int) -> None:
         map_w = world.config.width * cell
         map_h = world.config.height * cell
         panel_w = 260
-        screen = pygame.display.set_mode((map_w + panel_w, max(map_h, 540)))
-        pygame.display.set_caption("Emergentia | Phase 3 - Neural laboratory")
+        screen = pygame.display.set_mode((map_w + panel_w, max(map_h, 620)))
+        pygame.display.set_caption("Emergentia | Phase 4 - Resource laboratory")
         font = pygame.font.SysFont("consolas", 16)
         heading = pygame.font.SysFont("consolas", 22, bold=True)
         clock = pygame.time.Clock()
@@ -94,18 +94,22 @@ def run_viewer(world: World, policy, steps_per_second: int) -> None:
             text_line(f"Food eaten: {metrics['total_consumed_food']}", 245)
             for i, key in enumerate(("mean_health", "mean_hunger", "mean_energy")):
                 text_line(f"{key[5:].title()} avg: {metrics[key]}", 265 + 20*i)
-            text_line("Space pause | N step", 333)
-            text_line("Arrows change speed", 353)
-            text_line("Click an agent", 373)
+            waste=metrics["food_waste_fraction"]
+            text_line(f"Waste: {waste:.1%}" if waste is not None else "Waste: N/A", 325)
+            text_line(f"Season: {metrics['season']}", 345)
+            text_line(f"World food: {metrics['world_resources']['food']}", 365)
+            text_line("Space pause | N step", 395)
+            text_line("Arrows change speed", 415)
+            text_line("Click an agent", 435)
             if selected in world.agents:
                 a = world.agents[selected]
-                text_line(f"Agent {a.id} at {a.position}", 402)
-                text_line(" / ".join(f"{r.value[0].upper()}:{a.inventory[r]}" for r in Resource), 422)
-                text_line(f"Health: {a.health}  Age: {a.age}", 442)
-                text_line(f"Hunger: {a.hunger}", 462)
-                text_line(f"Energy: {a.energy}", 482)
+                text_line(f"Agent {a.id} at {a.position}", 462)
+                text_line(" / ".join(f"{r.value[0].upper()}:{a.inventory[r]}" for r in Resource), 482)
+                text_line(f"Health: {a.health}  Age: {a.age}", 502)
+                text_line(f"Hunger: {a.hunger}", 522)
+                text_line(f"Energy: {a.energy}", 542)
             elif selected is not None:
-                text_line(f"Agent {selected}: deceased", 402)
+                text_line(f"Agent {selected}: deceased", 462)
             pygame.display.flip()
     finally:
         pygame.quit()

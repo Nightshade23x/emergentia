@@ -20,7 +20,7 @@ class World:
         water_end = n // 10
         forest_end = water_end + n // 5
         rock_end = forest_end + n // 10
-        food_end = rock_end + n // 5
+        food_end = rock_end + int(n * config.food_tile_fraction)
         for i, pos in enumerate(positions):
             if i < water_end:
                 tile = Tile(Terrain.WATER)
@@ -39,12 +39,22 @@ class World:
         self.total_gathered = {resource: 0 for resource in Resource}
         self.total_regrown_food = 0
         self.total_consumed_food = 0
+        self.total_wasted_relief = 0
+        self.total_effective_relief = 0
+        self.last_food_waste: dict[int, int] = {}
         self.total_deaths = 0
         self.lost_inventory = {resource: 0 for resource in Resource}
         self.death_ages: list[int] = []
 
     def is_walkable(self, pos: Position) -> bool:
         return pos in self.tiles and self.tiles[pos].terrain != Terrain.WATER
+
+    def season(self, tick=None):
+        length = self.config.season_half_length
+        if not length:
+            return "constant"
+        tick = self.tick if tick is None else tick
+        return "wet" if (max(0, tick-1) // length) % 2 == 0 else "dry"
 
     def step(self, actions: Mapping[int, Action]) -> StepResult:
         """Resolve one simultaneous turn. Missing actions wait; invalid actions fail.
@@ -90,6 +100,7 @@ class World:
                 gathered[tile.resource] += 1
                 self.total_gathered[tile.resource] += 1
         consumed = 0
+        self.last_food_waste = {}
         deaths = []
         if self.config.survival:
             cfg = self.config
@@ -105,7 +116,12 @@ class World:
                     agent.energy = min(100, agent.energy + cfg.rest_energy_gain)
                 elif action == Action.EAT and agent.inventory[Resource.FOOD] > 0:
                     agent.inventory[Resource.FOOD] -= 1
-                    agent.hunger = max(0, agent.hunger - cfg.food_hunger_relief)
+                    relief = min(agent.hunger, cfg.food_hunger_relief)
+                    waste = cfg.food_hunger_relief - relief
+                    self.last_food_waste[agent_id] = waste
+                    self.total_wasted_relief += waste
+                    self.total_effective_relief += relief
+                    agent.hunger -= relief
                     consumed += 1
                 damage = (cfg.starvation_damage if agent.hunger == 100 else 0)
                 damage += cfg.exhaustion_damage if agent.energy == 0 else 0
@@ -123,7 +139,7 @@ class World:
             self.total_deaths += len(deaths)
         self.tick += 1
         regrown = 0
-        if self.tick % self.config.food_regrowth_interval == 0:
+        if self.tick % self.config.food_regrowth_interval == 0 and self.season() != "dry":
             for tile in self.tiles.values():
                 if tile.resource == Resource.FOOD and tile.quantity < tile.capacity:
                     tile.quantity += 1
@@ -150,6 +166,11 @@ class World:
             "deaths": self.total_deaths,
             "survival_fraction": n / self.config.population,
             "total_consumed_food": self.total_consumed_food,
+            "total_wasted_relief": self.total_wasted_relief,
+            "total_effective_relief": self.total_effective_relief,
+            "food_waste_fraction": self.total_wasted_relief / (self.total_consumed_food * self.config.food_hunger_relief) if self.total_consumed_food else None,
+            "agent_ticks": sum(self.death_ages) + sum(a.age for a in self.agents.values()),
+            "season": self.season(),
             "lost_inventory": {r.value: self.lost_inventory[r] for r in Resource},
             "mean_health": round(sum(a.health for a in self.agents.values()) / n, 2) if n else None,
             "mean_hunger": round(sum(a.hunger for a in self.agents.values()) / n, 2) if n else None,

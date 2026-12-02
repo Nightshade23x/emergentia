@@ -54,8 +54,12 @@ class WorldConfig:
     rest_energy_gain: int = 6
     starvation_damage: int = 4
     exhaustion_damage: int = 2
+    food_tile_fraction: float = 0.20
+    season_half_length: int = 0
 
     def __post_init__(self):
+        if not 0 <= self.food_tile_fraction <= .6 or self.season_half_length < 0:
+            raise ValueError("Invalid food fraction or season length")
         if min(self.hunger_rate, self.food_hunger_relief, self.move_energy_cost,
                self.gather_energy_cost, self.rest_energy_gain, self.starvation_damage,
                self.exhaustion_damage) < 1:
