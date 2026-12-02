@@ -25,9 +25,10 @@ def run_viewer(world: World, policy, steps_per_second: int) -> None:
         cell = max(6, min(25, 1000 // world.config.width, 650 // world.config.height))
         map_w = world.config.width * cell
         map_h = world.config.height * cell
-        panel_w = 260
-        screen = pygame.display.set_mode((map_w + panel_w, max(map_h, 620)))
-        pygame.display.set_caption("Emergentia | Phase 4 - Resource laboratory")
+        econ = hasattr(world, "economy")
+        panel_w = 330 if econ else 260
+        screen = pygame.display.set_mode((map_w + panel_w, max(map_h, 740 if econ else 620)))
+        pygame.display.set_caption("Emergentia | Phase 5 - Economy laboratory" if econ else "Emergentia | Phase 4 - Resource laboratory")
         font = pygame.font.SysFont("consolas", 16)
         heading = pygame.font.SysFont("consolas", 22, bold=True)
         clock = pygame.time.Clock()
@@ -77,13 +78,22 @@ def run_viewer(world: World, policy, steps_per_second: int) -> None:
                 radius = max(2, cell // 3)
                 color = (92, 178, 248) if a.health >= 70 else (255, 170, 55) if a.health >= 35 else (240, 75, 75)
                 pygame.draw.circle(screen, color, center, radius)
+                if econ:
+                    role = world.capabilities[a.id]
+                    pygame.draw.circle(screen, RESOURCE_COLORS[role] if world.economy.specialised else (220,220,220), center, radius+2, 2)
                 if selected == a.id:
                     pygame.draw.circle(screen, (255, 255, 255), center, radius + 2, 2)
+            if econ:
+                for t in reversed(world.ledger):
+                    if t.tick < world.tick-3: break
+                    if t.buyer in world.agents and t.seller in world.agents:
+                        b=world.agents[t.buyer].position; seller=world.agents[t.seller].position
+                        pygame.draw.line(screen, (230,210,115), (b[0]*cell+cell//2,b[1]*cell+cell//2), (seller[0]*cell+cell//2,seller[1]*cell+cell//2), 1)
             def text_line(text, y, color=(218, 228, 238), big=False):
                 screen.blit((heading if big else font).render(text, True, color), (map_w + 12, y))
             metrics = world.metrics()
             text_line("EMERGENTIA", 10, big=True)
-            text_line("Random baseline" if isinstance(policy, RandomPolicy) else "Survival benchmark" if isinstance(policy, SurvivalPolicy) else "Neural policy", 39)
+            text_line(("Market benchmark" if type(policy).__name__ == "MarketBenchmark" else "Economic neural policy") if econ else "Random baseline" if isinstance(policy, RandomPolicy) else "Survival benchmark" if isinstance(policy, SurvivalPolicy) else "Neural policy", 39)
             text_line(f"Tick: {world.tick}", 65)
             text_line(f"Population: {metrics['population']}", 85)
             text_line(f"Speed: {steps_per_second}/s", 105)
@@ -110,6 +120,17 @@ def run_viewer(world: World, policy, steps_per_second: int) -> None:
                 text_line(f"Energy: {a.energy}", 542)
             elif selected is not None:
                 text_line(f"Agent {selected}: deceased", 462)
+            if econ:
+                # Separate economy readout below the original inspection panel.
+                text_line(f"Trades: {metrics['trades']}  F:{metrics['food_trades']} W:{metrics['wood_trades']}", 565)
+                text_line(f"Prices: F {metrics['price_food']} / W {metrics['price_wood']}", 585)
+                text_line(f"Coins: {metrics['circulating_coins']} | estate: {metrics['estate_coins']}", 605)
+                g=metrics['cash_gini']; text_line(f"Cash Gini: {g:.3f}" if g is not None else "Cash Gini: N/A", 625)
+                text_line(f"Trade: {'ON' if world.economy.trade_enabled else 'OFF'}", 645)
+                if selected in world.agents:
+                    text_line(f"Coins: {world.coins[selected]} | Warmth: {world.warmth[selected]}", 665)
+                    text_line(f"Gather: {world.capabilities[selected].value if world.economy.specialised else 'unrestricted'}", 685)
+                    text_line(f"Transactions: {world.traded_by_agent[selected]}", 705)
             pygame.display.flip()
     finally:
         pygame.quit()

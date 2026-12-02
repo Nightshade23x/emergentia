@@ -1,0 +1,5 @@
+policy,trade_enabled,worlds,initial_population,survivors,survival_fraction,mean_lifetime,trades,food_trades,wood_trades,mean_traded_agents,volume_coins,mean_cash_gini,gini_defined_worlds,food_consumed,wood_burned
+benchmark,True,10,200,200,1.0,1000.0,6300,3600,2700,20.0,12600,0.11385,10,6600,4800
+benchmark,False,10,200,0,0.0,136.4,0,0,0,0.0,0,,0,400,294
+neural,True,10,200,0,0.0,150.74,115,78,37,10.4,269,,0,943,311
+neural,False,10,200,0,0.0,135.675,0,0,0,0.0,0,,0,1043,395
