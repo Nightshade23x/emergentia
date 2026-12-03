@@ -1,0 +1,3 @@
+policy,market,trade_enabled,worlds,survival_fraction,mean_lifetime,trades,food_trades,wood_trades,valid_orders,matched_order_fraction,cold_deaths,other_deaths,food_consumed,wood_burned
+selected,persistent,True,20,0.9475,588.415,4242,3931,311,57277,0.1481222829407965,11,10,9014,9141
+selected,persistent,False,20,0.9525,588.2825,0,0,0,0,,9,10,9236,9520

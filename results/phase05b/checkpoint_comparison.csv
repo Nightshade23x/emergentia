@@ -1,0 +1,13 @@
+policy,market,trade_enabled,worlds,survival_fraction,mean_lifetime,trades,food_trades,wood_trades,valid_orders,matched_order_fraction,cold_deaths,other_deaths,food_consumed,wood_burned
+u025,persistent,True,5,0.0,168.89,608,561,47,6840,0.17777777777777778,98,2,1024,206
+u025,persistent,False,5,0.0,165.17,0,0,0,0,,100,0,1351,212
+u050,persistent,True,5,0.0,200.44,1362,1354,8,9225,0.29528455284552846,99,1,845,218
+u050,persistent,False,5,0.0,187.65,0,0,0,0,,99,1,979,221
+u075,persistent,True,5,0.04,264.64,1494,1474,20,11079,0.2696994313566206,86,10,1147,503
+u075,persistent,False,5,0.09,313.88,0,0,0,0,,89,2,1565,675
+u100,persistent,True,5,0.71,527.84,3164,3070,94,21139,0.2993519087941719,27,2,2015,2713
+u100,persistent,False,5,0.49,490.64,0,0,0,0,,35,16,2200,3053
+u125,persistent,True,5,0.62,488.28,3422,2403,1019,19106,0.35821207997487703,7,31,1746,2657
+u125,persistent,False,5,0.51,461.28,0,0,0,0,,18,31,2236,3034
+u150,persistent,True,5,0.72,536.14,1779,1653,126,17024,0.20899906015037595,9,19,2092,2807
+u150,persistent,False,5,0.66,514.07,0,0,0,0,,9,25,2233,3128
