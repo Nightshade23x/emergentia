@@ -1,0 +1,5 @@
+policy,market,trade_enabled,worlds,survival_fraction,mean_lifetime,trades,food_trades,wood_trades,valid_orders,matched_order_fraction,cold_deaths,other_deaths,food_consumed,wood_burned
+benchmark,persistent,True,10,1.0,600.0,3100,1800,1300,63549,0.09756251081842358,0,0,3800,2800
+benchmark,persistent,False,10,0.0,275.85,0,0,0,0,,98,102,1388,1000
+warmup_best,persistent,True,10,0.0,286.51,993,910,83,14825,0.1339629005059022,99,101,1963,2143
+warmup_best,persistent,False,10,0.0,240.395,0,0,0,0,,100,100,1754,1970

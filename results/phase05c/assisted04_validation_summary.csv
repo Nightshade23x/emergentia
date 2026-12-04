@@ -1,0 +1,3 @@
+policy,learners,trade_enabled,worlds,neural_survival,neural_mean_lifetime,scripted_survival,neural_food_survival,neural_wood_survival,neural_initial,neural_survivors,neural_agent_ticks,scripted_initial,scripted_survivors,neural_food_survivors,neural_wood_survivors,trades,neural_neural,mixed,scripted_scripted,neural_bought_food,neural_bought_wood,neural_sold_food,neural_sold_wood
+selected,4,True,20,1.0,600.0,0.996875,1.0,1.0,80,80,48000,320,319,40,40,9167,554,4455,4158,2205,2011,806,541
+selected,4,False,20,0.0,219.625,0.0,0.0,0.0,80,0,17570,320,0,0,0,0,0,0,0,0,0,0,0

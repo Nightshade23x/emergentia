@@ -1,0 +1,9 @@
+policy,learners,trade_enabled,worlds,neural_survival,neural_mean_lifetime,scripted_survival,neural_food_survival,neural_wood_survival,neural_initial,neural_survivors,neural_agent_ticks,scripted_initial,scripted_survivors,neural_food_survivors,neural_wood_survivors,trades,neural_neural,mixed,scripted_scripted,neural_bought_food,neural_bought_wood,neural_sold_food,neural_sold_wood
+assisted04_best,4,True,10,1.0,600.0,1.0,1.0,1.0,40,40,24000,160,160,20,20,4592,277,2228,2087,1084,1028,399,271
+assisted04_best,4,False,10,0.0,212.9,0.0,0.0,0.0,40,0,8516,160,0,0,0,0,0,0,0,0,0,0,0
+assisted04_best,10,True,10,0.97,599.38,1.0,1.0,0.94,100,97,59938,100,100,50,47,7782,2138,4717,927,3163,3069,1584,1177
+assisted04_best,10,False,10,0.0,216.47,0.0,0.0,0.0,100,0,21647,100,0,0,0,0,0,0,0,0,0,0,0
+assisted04_best,16,True,10,0.75625,566.09375,0.1,0.675,0.8375,160,121,90575,40,4,54,67,6849,4414,2410,25,4432,2335,2963,1508
+assisted04_best,16,False,10,0.0,217.71875,0.0,0.0,0.0,160,0,34835,40,0,0,0,0,0,0,0,0,0,0,0
+assisted04_best,20,True,10,0.33,455.685,,0.42,0.24,200,66,91137,0,0,42,24,3935,3935,0,0,2396,1539,2396,1539
+assisted04_best,20,False,10,0.0,220.145,,0.0,0.0,200,0,44029,0,0,0,0,0,0,0,0,0,0,0,0

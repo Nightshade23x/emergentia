@@ -1,0 +1,5 @@
+policy,learners,trade_enabled,worlds,neural_survival,neural_mean_lifetime,scripted_survival,neural_food_survival,neural_wood_survival,neural_initial,neural_survivors,neural_agent_ticks,scripted_initial,scripted_survivors,neural_food_survivors,neural_wood_survivors,trades,neural_neural,mixed,scripted_scripted,neural_bought_food,neural_bought_wood,neural_sold_food,neural_sold_wood
+warmup_best,4,True,10,0.475,508.775,1.0,0.95,0.0,40,19,20351,160,160,19,0,4193,85,1692,2416,673,1040,132,17
+warmup_best,4,False,10,0.0,239.4,0.0,0.0,0.0,40,0,9576,160,0,0,0,0,0,0,0,0,0,0,0
+warmup_best,20,True,10,0.0,285.37,,0.0,0.0,200,0,57074,0,0,0,0,977,977,0,0,900,77,900,77
+warmup_best,20,False,10,0.0,241.515,,0.0,0.0,200,0,48303,0,0,0,0,0,0,0,0,0,0,0,0
