@@ -1,0 +1,38 @@
+{
+  "command": "evaluate",
+  "stage": "bridge",
+  "agents": 20,
+  "ttl": 12,
+  "learners": [
+    10,
+    12,
+    14,
+    16,
+    20
+  ],
+  "checkpoint": [
+    [
+      "original",
+      "runs/phase05c/assisted04_best.pt"
+    ],
+    [
+      "anchored75",
+      "runs/phase05d/anchored16_best.pt"
+    ]
+  ],
+  "seeds": [
+    59000,
+    59001,
+    59002,
+    59003,
+    59004,
+    59005,
+    59006,
+    59007,
+    59008,
+    59009
+  ],
+  "steps": 600,
+  "ablate": false,
+  "out": "runs\\phase05d\\intermediate_baseline"
+}

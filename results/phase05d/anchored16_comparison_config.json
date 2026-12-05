@@ -1,0 +1,47 @@
+{
+  "command": "evaluate",
+  "stage": "bridge",
+  "agents": 20,
+  "ttl": 12,
+  "learners": [
+    16,
+    20
+  ],
+  "checkpoint": [
+    [
+      "baseline",
+      "runs/phase05c/assisted04_best.pt"
+    ],
+    [
+      "anchored025",
+      "runs/phase05d/anchored16/update-0025.pt"
+    ],
+    [
+      "anchored050",
+      "runs/phase05d/anchored16/update-0050.pt"
+    ],
+    [
+      "anchored075",
+      "runs/phase05d/anchored16/update-0075.pt"
+    ],
+    [
+      "anchored100",
+      "runs/phase05d/anchored16/latest.pt"
+    ]
+  ],
+  "seeds": [
+    58000,
+    58001,
+    58002,
+    58003,
+    58004,
+    58005,
+    58006,
+    58007,
+    58008,
+    58009
+  ],
+  "steps": 600,
+  "ablate": false,
+  "out": "runs\\phase05d\\anchored16_comparison"
+}

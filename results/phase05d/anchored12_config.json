@@ -1,0 +1,20 @@
+{
+  "command": "train",
+  "stage": "bridge",
+  "agents": 20,
+  "learners": 12,
+  "ttl": 12,
+  "seed": 21000,
+  "horizon": 600,
+  "rollout": 128,
+  "updates": 100,
+  "save_every": 25,
+  "lr": 0.0001,
+  "entropy": 0.02,
+  "beta": 1.0,
+  "warm_start": "runs\\phase05c\\assisted04_best.pt",
+  "out": "runs\\phase05d\\anchored12",
+  "reference_sha256": "e48dbde7d9091dc6cce7f4b5dab062d2e0efe1c034f4100752299d52b81622cf",
+  "kl_direction": "reference||policy",
+  "checkpoint_interval": 25
+}
