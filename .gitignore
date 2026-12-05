@@ -8,3 +8,7 @@ __pycache__/
 .DS_Store
 runs/
 checkpoints/
+
+# Temporary locator and diagnostic reports
+*locator*.txt
+*diagnostic*.txt
