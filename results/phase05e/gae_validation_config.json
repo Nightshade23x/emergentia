@@ -1,0 +1,48 @@
+{
+  "command": "evaluate",
+  "stage": "bridge",
+  "agents": 20,
+  "ttl": 12,
+  "learners": [
+    20
+  ],
+  "checkpoint": [
+    [
+      "baseline",
+      "runs/phase05d/anchored16_best.pt"
+    ],
+    [
+      "control",
+      "runs/phase05e/control_best.pt"
+    ],
+    [
+      "long_gae",
+      "runs/phase05e/long_gae_best.pt"
+    ]
+  ],
+  "seeds": [
+    62000,
+    62001,
+    62002,
+    62003,
+    62004,
+    62005,
+    62006,
+    62007,
+    62008,
+    62009,
+    62010,
+    62011,
+    62012,
+    62013,
+    62014,
+    62015,
+    62016,
+    62017,
+    62018,
+    62019
+  ],
+  "steps": 600,
+  "ablate": true,
+  "out": "runs\\phase05e\\gae_validation"
+}

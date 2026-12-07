@@ -1,0 +1,7 @@
+policy,learners,trade_enabled,worlds,neural_survival,neural_mean_lifetime,scripted_survival,neural_food_survival,neural_wood_survival,neural_initial,neural_survivors,neural_agent_ticks,scripted_initial,scripted_survivors,neural_food_survivors,neural_wood_survivors,trades,neural_neural,mixed,scripted_scripted,neural_bought_food,neural_bought_wood,neural_sold_food,neural_sold_wood
+baseline,20,True,20,0.47,485.8875,,0.555,0.385,400,188,194355,0,0,111,77,7632,7632,0,0,4583,3049,4583,3049
+baseline,20,False,20,0.0,222.785,,0.0,0.0,400,0,89114,0,0,0,0,0,0,0,0,0,0,0,0
+control,20,True,20,0.515,504.6425,,0.62,0.41,400,206,201857,0,0,124,82,7688,7688,0,0,4406,3282,4406,3282
+control,20,False,20,0.0,227.22,,0.0,0.0,400,0,90888,0,0,0,0,0,0,0,0,0,0,0,0
+long_gae,20,True,20,0.59,517.7775,,0.78,0.4,400,236,207111,0,0,156,80,8723,8723,0,0,4990,3733,4990,3733
+long_gae,20,False,20,0.0,226.765,,0.0,0.0,400,0,90706,0,0,0,0,0,0,0,0,0,0,0,0

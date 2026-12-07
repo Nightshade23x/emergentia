@@ -1,0 +1,14 @@
+{
+  "checkpoint": "runs\\phase05d\\anchored16_best.pt",
+  "stage": "bridge",
+  "agents": 20,
+  "learners": 12,
+  "steps": 600,
+  "seed": 60000,
+  "ttl": 12,
+  "speed": 15,
+  "no_trade": false,
+  "headless": true,
+  "out": "runs\\phase05e\\trace12",
+  "interval": 25
+}

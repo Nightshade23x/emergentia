@@ -1,0 +1,14 @@
+{
+  "checkpoint": "runs\\phase05e\\long_gae_best.pt",
+  "stage": "bridge",
+  "agents": 20,
+  "learners": 20,
+  "steps": 600,
+  "seed": 60000,
+  "ttl": 12,
+  "speed": 15,
+  "no_trade": false,
+  "headless": true,
+  "out": "runs\\phase05e\\trace20_long_gae",
+  "interval": 25
+}

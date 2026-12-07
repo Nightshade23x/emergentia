@@ -1,0 +1,48 @@
+{
+  "command": "evaluate",
+  "stage": "bridge",
+  "agents": 20,
+  "ttl": 12,
+  "learners": [
+    20
+  ],
+  "checkpoint": [
+    [
+      "baseline",
+      "runs/phase05e/long_gae_best.pt"
+    ],
+    [
+      "blind",
+      "runs/phase05f/blind_best.pt"
+    ],
+    [
+      "aware",
+      "runs/phase05f/aware_best.pt"
+    ]
+  ],
+  "seeds": [
+    64000,
+    64001,
+    64002,
+    64003,
+    64004,
+    64005,
+    64006,
+    64007,
+    64008,
+    64009,
+    64010,
+    64011,
+    64012,
+    64013,
+    64014,
+    64015,
+    64016,
+    64017,
+    64018,
+    64019
+  ],
+  "steps": 600,
+  "ablate": true,
+  "out": "runs\\phase05f\\order_awareness_validation"
+}

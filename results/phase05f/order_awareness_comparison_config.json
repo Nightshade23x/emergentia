@@ -1,0 +1,63 @@
+{
+  "command": "evaluate",
+  "stage": "bridge",
+  "agents": 20,
+  "ttl": 12,
+  "learners": [
+    14,
+    20
+  ],
+  "checkpoint": [
+    [
+      "baseline",
+      "runs/phase05e/long_gae_best.pt"
+    ],
+    [
+      "blind025",
+      "runs/phase05f/blind20/update-0025.pt"
+    ],
+    [
+      "blind050",
+      "runs/phase05f/blind20/update-0050.pt"
+    ],
+    [
+      "blind075",
+      "runs/phase05f/blind20/update-0075.pt"
+    ],
+    [
+      "blind100",
+      "runs/phase05f/blind20/latest.pt"
+    ],
+    [
+      "aware025",
+      "runs/phase05f/aware20/update-0025.pt"
+    ],
+    [
+      "aware050",
+      "runs/phase05f/aware20/update-0050.pt"
+    ],
+    [
+      "aware075",
+      "runs/phase05f/aware20/update-0075.pt"
+    ],
+    [
+      "aware100",
+      "runs/phase05f/aware20/latest.pt"
+    ]
+  ],
+  "seeds": [
+    63000,
+    63001,
+    63002,
+    63003,
+    63004,
+    63005,
+    63006,
+    63007,
+    63008,
+    63009
+  ],
+  "steps": 600,
+  "ablate": false,
+  "out": "runs\\phase05f\\order_awareness_comparison"
+}

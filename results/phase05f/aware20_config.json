@@ -1,0 +1,23 @@
+{
+  "command": "train",
+  "stage": "bridge",
+  "agents": 20,
+  "learners": 20,
+  "ttl": 12,
+  "seed": 23000,
+  "horizon": 600,
+  "rollout": 128,
+  "updates": 100,
+  "save_every": 25,
+  "lr": 0.0001,
+  "entropy": 0.02,
+  "beta": 1.0,
+  "gae_lambda": 0.98,
+  "observation": "aware",
+  "warm_start": "runs\\phase05e\\long_gae_best.pt",
+  "out": "runs\\phase05f\\aware20",
+  "reference_sha256": "9ceacfcb382caaf5a2e04820726c20a091b69ced5b85f53b1db1a94ac0fa7a6a",
+  "kl_direction": "reference||policy",
+  "gamma": 0.99,
+  "checkpoint_interval": 25
+}
