@@ -1,0 +1,58 @@
+{
+  "command": "evaluate",
+  "stage": "bridge",
+  "agents": 20,
+  "ttl": 12,
+  "checkpoint": [
+    [
+      "long_gae",
+      "runs/phase05e/long_gae_best.pt"
+    ],
+    [
+      "aware",
+      "runs/phase05f/aware_best.pt"
+    ]
+  ],
+  "conditions": [
+    "baseline",
+    "dedupe",
+    "recirculate",
+    "combined"
+  ],
+  "horizons": [
+    600,
+    1000
+  ],
+  "seeds": [
+    65000,
+    65001,
+    65002,
+    65003,
+    65004,
+    65005,
+    65006,
+    65007,
+    65008,
+    65009,
+    65010,
+    65011,
+    65012,
+    65013,
+    65014,
+    65015,
+    65016,
+    65017,
+    65018,
+    65019
+  ],
+  "ablate": false,
+  "out": "runs\\phase05g\\mechanism_comparison",
+  "checkpoint_sha256": {
+    "long_gae": "9ceacfcb382caaf5a2e04820726c20a091b69ced5b85f53b1db1a94ac0fa7a6a",
+    "aware": "a9f3bfaebddf68b400ee579d9e061e5ba20096d55500447a5a78d326d24a9edd"
+  },
+  "horizon_snapshots": true,
+  "frozen_policy": true,
+  "remainder_rule": "rotate sorted living ids by tick",
+  "torch_version": "2.15.0+cpu"
+}
