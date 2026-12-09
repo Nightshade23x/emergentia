@@ -1,0 +1,50 @@
+{
+  "command": "evaluate",
+  "checkpoint": "runs\\phase05h\\target_best.pt",
+  "modes": [
+    "assigned",
+    "generalist"
+  ],
+  "agents": 20,
+  "ttl": 12,
+  "horizons": [
+    600,
+    1000,
+    2000
+  ],
+  "seeds": [
+    69000,
+    69001,
+    69002,
+    69003,
+    69004,
+    69005,
+    69006,
+    69007,
+    69008,
+    69009,
+    69010,
+    69011,
+    69012,
+    69013,
+    69014,
+    69015,
+    69016,
+    69017,
+    69018,
+    69019
+  ],
+  "ablate": true,
+  "out": "runs\\phase06a\\frozen_comparison",
+  "checkpoint_sha256": "8b300e6daf6390728900a1887f1d6c164410636dde72b8dcd7e32970ffa3bad5",
+  "condition": "dedupe",
+  "reserve": 0,
+  "frozen_policy": true,
+  "resources": [
+    "food",
+    "wood"
+  ],
+  "classification_min_harvest": 10,
+  "classification_focus_share": 0.8,
+  "torch_version": "2.15.0+cpu"
+}
