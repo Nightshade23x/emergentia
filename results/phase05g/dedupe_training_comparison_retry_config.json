@@ -1,0 +1,70 @@
+{
+  "command": "evaluate",
+  "stage": "bridge",
+  "agents": 20,
+  "ttl": 12,
+  "checkpoint": [
+    [
+      "frozen",
+      "runs/phase05f/aware_best.pt"
+    ],
+    [
+      "trained025",
+      "runs/phase05g/dedupe20/update-0025.pt"
+    ],
+    [
+      "trained050",
+      "runs/phase05g/dedupe20/update-0050.pt"
+    ],
+    [
+      "trained075",
+      "runs/phase05g/dedupe20/update-0075.pt"
+    ],
+    [
+      "trained100",
+      "runs/phase05g/dedupe20/latest.pt"
+    ]
+  ],
+  "conditions": [
+    "dedupe"
+  ],
+  "horizons": [
+    600,
+    1000
+  ],
+  "seeds": [
+    66000,
+    66001,
+    66002,
+    66003,
+    66004,
+    66005,
+    66006,
+    66007,
+    66008,
+    66009,
+    66010,
+    66011,
+    66012,
+    66013,
+    66014,
+    66015,
+    66016,
+    66017,
+    66018,
+    66019
+  ],
+  "ablate": false,
+  "out": "runs\\phase05g\\dedupe_training_comparison_retry",
+  "checkpoint_sha256": {
+    "frozen": "a9f3bfaebddf68b400ee579d9e061e5ba20096d55500447a5a78d326d24a9edd",
+    "trained025": "e41c8a433a6acbfb45cad65b3c03b1d0f00a0a59b1f7351a045f07f4ed256eeb",
+    "trained050": "16da5cf88dc049a6214650833c9321f415e324eaaca206cb87f75e96c588ad5d",
+    "trained075": "3320aafea19d0a6bd5c0e1349104b1c30a17b150ec894aa605bfb2b2e8d51b6c",
+    "trained100": "557ac4003d8ab12ec6f96655cba3db05d98163c094fdb717276fa4a5351f8a5d"
+  },
+  "horizon_snapshots": true,
+  "frozen_policy": true,
+  "remainder_rule": "rotate sorted living ids by tick",
+  "torch_version": "2.15.0+cpu"
+}

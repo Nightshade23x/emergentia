@@ -1,0 +1,61 @@
+{
+  "command": "evaluate",
+  "stage": "target",
+  "agents": 20,
+  "ttl": 12,
+  "checkpoint": [
+    [
+      "frozen",
+      "runs/phase05f/aware_best.pt"
+    ],
+    [
+      "bridge_best",
+      "runs/phase05g/dedupe_best.pt"
+    ],
+    [
+      "target_best",
+      "runs/phase05h/target_best.pt"
+    ]
+  ],
+  "conditions": [
+    "dedupe"
+  ],
+  "horizons": [
+    600,
+    1000,
+    2000
+  ],
+  "seeds": [
+    68000,
+    68001,
+    68002,
+    68003,
+    68004,
+    68005,
+    68006,
+    68007,
+    68008,
+    68009,
+    68010,
+    68011,
+    68012,
+    68013,
+    68014,
+    68015,
+    68016,
+    68017,
+    68018,
+    68019
+  ],
+  "ablate": true,
+  "out": "runs\\phase05h\\final_validation",
+  "checkpoint_sha256": {
+    "frozen": "a9f3bfaebddf68b400ee579d9e061e5ba20096d55500447a5a78d326d24a9edd",
+    "bridge_best": "16da5cf88dc049a6214650833c9321f415e324eaaca206cb87f75e96c588ad5d",
+    "target_best": "8b300e6daf6390728900a1887f1d6c164410636dde72b8dcd7e32970ffa3bad5"
+  },
+  "horizon_snapshots": true,
+  "frozen_policy": true,
+  "remainder_rule": "rotate sorted living ids by tick",
+  "torch_version": "2.15.0+cpu"
+}

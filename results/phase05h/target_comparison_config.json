@@ -1,0 +1,76 @@
+{
+  "command": "evaluate",
+  "stage": "target",
+  "agents": 20,
+  "ttl": 12,
+  "checkpoint": [
+    [
+      "frozen",
+      "runs/phase05f/aware_best.pt"
+    ],
+    [
+      "bridge_best",
+      "runs/phase05g/dedupe_best.pt"
+    ],
+    [
+      "target025",
+      "runs/phase05h/target20/update-0025.pt"
+    ],
+    [
+      "target050",
+      "runs/phase05h/target20/update-0050.pt"
+    ],
+    [
+      "target075",
+      "runs/phase05h/target20/update-0075.pt"
+    ],
+    [
+      "target100",
+      "runs/phase05h/target20/latest.pt"
+    ]
+  ],
+  "conditions": [
+    "dedupe"
+  ],
+  "horizons": [
+    600,
+    1000,
+    2000
+  ],
+  "seeds": [
+    67000,
+    67001,
+    67002,
+    67003,
+    67004,
+    67005,
+    67006,
+    67007,
+    67008,
+    67009,
+    67010,
+    67011,
+    67012,
+    67013,
+    67014,
+    67015,
+    67016,
+    67017,
+    67018,
+    67019
+  ],
+  "ablate": false,
+  "out": "runs\\phase05h\\target_comparison",
+  "checkpoint_sha256": {
+    "frozen": "a9f3bfaebddf68b400ee579d9e061e5ba20096d55500447a5a78d326d24a9edd",
+    "bridge_best": "16da5cf88dc049a6214650833c9321f415e324eaaca206cb87f75e96c588ad5d",
+    "target025": "8b300e6daf6390728900a1887f1d6c164410636dde72b8dcd7e32970ffa3bad5",
+    "target050": "3d0b3be4fbb03d99e2f25d3b28deff2259f809b1c3d64744e9998b39aeb97014",
+    "target075": "3f3e2e59695e42435f41125d85efe69b4e7cbb8ba8d57fc247b7f0e4290fea65",
+    "target100": "362ec7f91da91c6484dff96facaef59d27ef3bfefc88d8d1a939d8dee88edd41"
+  },
+  "horizon_snapshots": true,
+  "frozen_policy": true,
+  "remainder_rule": "rotate sorted living ids by tick",
+  "torch_version": "2.15.0+cpu"
+}
