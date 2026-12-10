@@ -1,0 +1,17 @@
+# Phase 6C: experience-based production
+
+All agents begin with zero food, wood and experience, 100 coins, and unrestricted access to both resources. Stone remains unavailable. Markets retain the Phase 5G deduplication rule. No new reward terms are introduced.
+
+## Matched intervention
+
+For each resource, experience is the number of successful gathering actions before the current action. The normalized experience is e/(e+K), with K=25 by default. In the skills condition, expected extra yield before local stock constraints is B*e/(e+K), where B=1 by default. The integer part is guaranteed and the fractional part is sampled using a separate seed-derived RNG. Extra yield is limited to the stock remaining after reserving the ordinary unit. It is debited from the tile and credited before physiological updates and deaths, after market clearing. Experience increases by one per successful action, not per unit. It resets each episode. No bonus is awarded in the control condition. Both trained conditions observe the same two normalized experience features; the pretrained first-layer weights are copied and the two new columns are initially zero. The reference network is frozen. The control and skills training runs use the same initialization checkpoint, training seed, horizon, PPO settings, observation architecture and reward.
+
+## Evaluation and diagnostics
+
+`python -m emergentia.skills train --mode control|skills ...` trains an expanded model. `python -m emergentia.skills evaluate --case LABEL CHECKPOINT MODE ...` evaluates explicit checkpoint/environment pairs, including old Phase 5F/6B checkpoints. `--ablate` additionally disables trade. The expanded schema is `production-skill-v1`; use this module for its evaluation. Standard Phase 5/6A loaders will not load it. Evaluation writes raw, summary, agent CSV and configuration (with checkpoint hashes). Training writes the training log, episode metrics, checkpoint files and configuration. Output directories must be empty. The default half-saturation and bonus are 25 and 1 respectively; use matching settings when comparing.
+
+Both lifetime production output and successful action counts are recorded. The 80% threshold with a minimum of 10 observations is used for lifetime classification. For persistence, the three latest complete nonoverlapping 200-tick windows must each contain at least 10 successful harvest actions, and the same resource must comprise at least 80% of actions in every window. Agents with insufficient complete windows or harvest counts are explicitly classified as insufficient; other agents failing the persistence criterion are not_persistent. Dead agents retain all completed windows. Summary counts include the full population and survivors separately. Output concentration does not imply action concentration, and neither alone proves comparative advantage or a causal role of trade. Report coverage of classifiable agents along with focused fractions. Selection and independent validation seeds must differ. Repeated training seeds remain necessary for general claims.
+
+## Verification
+
+Regression against Phase 6A with a legacy policy and control mode; resource and death accounting, stock caps, zero experience, persistent classes, checkpoint expansion/reload, training masks and reference, evaluation and trade ablation. The test suite and CLI smoke tests use small worlds and/or an older pilot model, not the user's selected Phase 6B checkpoint.

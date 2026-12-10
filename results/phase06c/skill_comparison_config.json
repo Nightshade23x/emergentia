@@ -1,0 +1,91 @@
+{
+  "command": "evaluate",
+  "agents": 20,
+  "ttl": 12,
+  "half": 25,
+  "bonus": 1.0,
+  "out": "runs\\phase06c\\skill_comparison",
+  "case": [
+    [
+      "frozen_control",
+      "runs/phase06b/generalist_best.pt",
+      "control"
+    ],
+    [
+      "frozen_skills",
+      "runs/phase06b/generalist_best.pt",
+      "skills"
+    ],
+    [
+      "control025",
+      "runs/phase06c/control20/update-0025.pt",
+      "control"
+    ],
+    [
+      "control050",
+      "runs/phase06c/control20/update-0050.pt",
+      "control"
+    ],
+    [
+      "control075",
+      "runs/phase06c/control20/update-0075.pt",
+      "control"
+    ],
+    [
+      "control100",
+      "runs/phase06c/control20/latest.pt",
+      "control"
+    ],
+    [
+      "skills025",
+      "runs/phase06c/skills20/update-0025.pt",
+      "skills"
+    ],
+    [
+      "skills050",
+      "runs/phase06c/skills20/update-0050.pt",
+      "skills"
+    ],
+    [
+      "skills075",
+      "runs/phase06c/skills20/update-0075.pt",
+      "skills"
+    ],
+    [
+      "skills100",
+      "runs/phase06c/skills20/latest.pt",
+      "skills"
+    ]
+  ],
+  "seeds": [
+    71000,
+    71001,
+    71002,
+    71003,
+    71004,
+    71005,
+    71006,
+    71007,
+    71008,
+    71009
+  ],
+  "horizons": [
+    600,
+    1000,
+    2000
+  ],
+  "ablate": false,
+  "checkpoint_sha256": {
+    "frozen_control": "a28fc86999ead124024e4c580628e38d0854e2f7b689213eebd4118db8386a2e",
+    "frozen_skills": "a28fc86999ead124024e4c580628e38d0854e2f7b689213eebd4118db8386a2e",
+    "control025": "2efd39e1a5a58677f2133568ad2f54d81028665f6d03eadf60490aab871d78af",
+    "control050": "bda2dbfa6b4abddb9cb54a241fddb5894e08bc6b2a94379e7897fa51b1a81b35",
+    "control075": "c6e51f0c5923ae9bc0c6550c2f8d2f6a6e78f51958e967944134dba3e775c5e4",
+    "control100": "752bbf3de6adcf32e76b97046d745878805762d92863dbecb224c2d24b15866a",
+    "skills025": "2975e0b6b31194711ac4d464adf36090997f167aaaa961e9b08738cbee38230d",
+    "skills050": "346258a59b7bd088b1442568d6903f46803d9623ab1a4613d37f9a967e6a1ccd",
+    "skills075": "3edc57571c12e6fa69ef7e82b1840b68c185f40fae4b99cf355c4e3aaaacdd72",
+    "skills100": "996d1e20b025b924fab92d36a9b32dbb0142c7ab10f315b80367a3e68b30348b"
+  },
+  "window": 200
+}

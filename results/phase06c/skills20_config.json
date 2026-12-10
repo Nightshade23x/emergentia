@@ -1,0 +1,22 @@
+{
+  "command": "train",
+  "agents": 20,
+  "ttl": 12,
+  "half": 25,
+  "bonus": 1.0,
+  "out": "runs\\phase06c\\skills20",
+  "mode": "skills",
+  "warm_start": "runs\\phase06b\\generalist_best.pt",
+  "seed": 27000,
+  "horizon": 1000,
+  "rollout": 128,
+  "updates": 100,
+  "save_every": 25,
+  "lr": 0.0001,
+  "entropy": 0.02,
+  "beta": 1.0,
+  "gae_lambda": 0.98,
+  "reference_sha256": "a28fc86999ead124024e4c580628e38d0854e2f7b689213eebd4118db8386a2e",
+  "window": 200,
+  "torch_version": "2.15.0+cpu"
+}

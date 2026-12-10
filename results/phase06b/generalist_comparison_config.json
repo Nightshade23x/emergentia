@@ -1,0 +1,73 @@
+{
+  "command": "evaluate",
+  "checkpoint": [
+    [
+      "frozen",
+      "runs/phase05h/target_best.pt"
+    ],
+    [
+      "trained025",
+      "runs/phase06b/generalist20/update-0025.pt"
+    ],
+    [
+      "trained050",
+      "runs/phase06b/generalist20/update-0050.pt"
+    ],
+    [
+      "trained075",
+      "runs/phase06b/generalist20/update-0075.pt"
+    ],
+    [
+      "trained100",
+      "runs/phase06b/generalist20/latest.pt"
+    ]
+  ],
+  "modes": [
+    "generalist"
+  ],
+  "horizons": [
+    600,
+    1000,
+    2000
+  ],
+  "seeds": [
+    70000,
+    70001,
+    70002,
+    70003,
+    70004,
+    70005,
+    70006,
+    70007,
+    70008,
+    70009,
+    70010,
+    70011,
+    70012,
+    70013,
+    70014,
+    70015,
+    70016,
+    70017,
+    70018,
+    70019
+  ],
+  "ablate": false,
+  "agents": 20,
+  "ttl": 12,
+  "out": "runs\\phase06b\\generalist_comparison",
+  "checkpoint_sha256": {
+    "frozen": "8b300e6daf6390728900a1887f1d6c164410636dde72b8dcd7e32970ffa3bad5",
+    "trained025": "8b189fbdae1421d5fd9ee92a12ac622ac5c2b447d621ef419429b7296bffaec5",
+    "trained050": "a28fc86999ead124024e4c580628e38d0854e2f7b689213eebd4118db8386a2e",
+    "trained075": "5beaf8ad143af6838e048938c28b114eb4d01ff229272455445d833083809c27",
+    "trained100": "85e395c2beb98aab12eaae0d1c65845feadeb6c8fa5f8e48f7bbb416e3267d1d"
+  },
+  "condition": "dedupe",
+  "reserve": 0,
+  "skills": false,
+  "frozen_policy": true,
+  "classification_min_harvest": 10,
+  "classification_focus_share": 0.8,
+  "torch_version": "2.15.0+cpu"
+}
