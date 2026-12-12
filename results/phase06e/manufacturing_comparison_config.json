@@ -1,0 +1,69 @@
+{
+  "command": "evaluate",
+  "agents": 20,
+  "ttl": 12,
+  "half": 25,
+  "bonus": 1.0,
+  "out": "runs\\phase06e\\manufacturing_comparison",
+  "case": [
+    [
+      "frozen_control",
+      "runs/phase06c/skills_best.pt",
+      "control"
+    ],
+    [
+      "frozen_tools",
+      "runs/phase06c/skills_best.pt",
+      "tools"
+    ],
+    [
+      "trained025",
+      "runs/phase06e/tools20/update-0025.pt",
+      "tools"
+    ],
+    [
+      "trained050",
+      "runs/phase06e/tools20/update-0050.pt",
+      "tools"
+    ],
+    [
+      "trained075",
+      "runs/phase06e/tools20/update-0075.pt",
+      "tools"
+    ],
+    [
+      "trained100",
+      "runs/phase06e/tools20/latest.pt",
+      "tools"
+    ]
+  ],
+  "seeds": [
+    73000,
+    73001,
+    73002,
+    73003,
+    73004,
+    73005,
+    73006,
+    73007,
+    73008,
+    73009
+  ],
+  "horizons": [
+    1000,
+    2000
+  ],
+  "ablate": false,
+  "wood_cost": 2,
+  "stone_cost": 1,
+  "durability": 20,
+  "torch_version": "2.15.0+cpu",
+  "checkpoint_sha256": {
+    "frozen_control": "3edc57571c12e6fa69ef7e82b1840b68c185f40fae4b99cf355c4e3aaaacdd72",
+    "frozen_tools": "3edc57571c12e6fa69ef7e82b1840b68c185f40fae4b99cf355c4e3aaaacdd72",
+    "trained025": "434cb8665f112e11d157e1359480eb49560443f1e066ea1c5983d66d02282624",
+    "trained050": "6587a6ab9aaaa6b5183b0b6b3dfb043f15c30c82db09ecd83d5825eacd14cc52",
+    "trained075": "48f1e43a49efeddcf749e89813aebc51b654f4abedbe1da38c91620d342e4bb4",
+    "trained100": "5fa3a22ce90391fd133158e4621fcb81ef09f978326669df7e438e3f02caa2ea"
+  }
+}

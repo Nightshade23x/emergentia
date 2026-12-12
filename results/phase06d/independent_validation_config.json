@@ -1,0 +1,77 @@
+{
+  "command": "evaluate",
+  "agents": 20,
+  "ttl": 12,
+  "half": 25,
+  "bonus": 1.0,
+  "out": "runs\\phase06d\\independent_validation",
+  "case": [
+    [
+      "frozen_control",
+      "runs/phase06b/generalist_best.pt",
+      "control"
+    ],
+    [
+      "frozen_skills",
+      "runs/phase06b/generalist_best.pt",
+      "skills"
+    ],
+    [
+      "control_native",
+      "runs/phase06c/control_best.pt",
+      "control"
+    ],
+    [
+      "control_with_bonus",
+      "runs/phase06c/control_best.pt",
+      "skills"
+    ],
+    [
+      "skills_without_bonus",
+      "runs/phase06c/skills_best.pt",
+      "control"
+    ],
+    [
+      "skills_native",
+      "runs/phase06c/skills_best.pt",
+      "skills"
+    ]
+  ],
+  "seeds": [
+    72000,
+    72001,
+    72002,
+    72003,
+    72004,
+    72005,
+    72006,
+    72007,
+    72008,
+    72009,
+    72010,
+    72011,
+    72012,
+    72013,
+    72014,
+    72015,
+    72016,
+    72017,
+    72018,
+    72019
+  ],
+  "horizons": [
+    600,
+    1000,
+    2000
+  ],
+  "ablate": true,
+  "checkpoint_sha256": {
+    "frozen_control": "a28fc86999ead124024e4c580628e38d0854e2f7b689213eebd4118db8386a2e",
+    "frozen_skills": "a28fc86999ead124024e4c580628e38d0854e2f7b689213eebd4118db8386a2e",
+    "control_native": "2efd39e1a5a58677f2133568ad2f54d81028665f6d03eadf60490aab871d78af",
+    "control_with_bonus": "2efd39e1a5a58677f2133568ad2f54d81028665f6d03eadf60490aab871d78af",
+    "skills_without_bonus": "3edc57571c12e6fa69ef7e82b1840b68c185f40fae4b99cf355c4e3aaaacdd72",
+    "skills_native": "3edc57571c12e6fa69ef7e82b1840b68c185f40fae4b99cf355c4e3aaaacdd72"
+  },
+  "window": 200
+}
