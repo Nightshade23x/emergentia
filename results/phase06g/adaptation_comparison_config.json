@@ -1,0 +1,79 @@
+{
+  "command": "evaluate",
+  "case": [
+    [
+      "frozen",
+      "runs/phase06f/market_best.pt",
+      "market"
+    ],
+    [
+      "dispersed050",
+      "runs/phase06g/dispersed20/update-0050.pt",
+      "market"
+    ],
+    [
+      "dispersed100",
+      "runs/phase06g/dispersed20/latest.pt",
+      "market"
+    ],
+    [
+      "regional050",
+      "runs/phase06g/regional20/update-0050.pt",
+      "market"
+    ],
+    [
+      "regional100",
+      "runs/phase06g/regional20/latest.pt",
+      "market"
+    ]
+  ],
+  "layouts": [
+    "regional"
+  ],
+  "seeds": [
+    78000,
+    78001,
+    78002,
+    78003,
+    78004,
+    78005,
+    78006,
+    78007,
+    78008,
+    78009
+  ],
+  "horizons": [
+    1000,
+    2000
+  ],
+  "agents": 20,
+  "ttl": 12,
+  "half": 25,
+  "bonus": 1.0,
+  "out": "runs\\phase06g\\adaptation_comparison",
+  "wood_cost": 2,
+  "stone_cost": 1,
+  "durability": 20,
+  "torch_version": "2.15.0+cpu",
+  "stone_prices": [
+    1,
+    2,
+    4
+  ],
+  "tool_prices": [
+    2,
+    4,
+    8
+  ],
+  "new_action_bias": -3.0,
+  "jitter_fraction": 0.35,
+  "layout_rule": "resource tiles permuted along random axis; random good order",
+  "checkpoint_sha256": {
+    "frozen": "b30ac58ccfb49152d6b98f23a209fe90080f25a09bf74fc88f8c9b8694cae79a",
+    "dispersed050": "9965cf79155496db5ad693ad4150d4400d06355595ee205920d906674b706b9d",
+    "dispersed100": "f51541bbec591adcbb53c9b006dcc0de284c2fb8a66292611a01be5784132c29",
+    "regional050": "cbded230e5f99377712e2d7fe721f5e437be8913dd4fcef1d60e7541472aab4b",
+    "regional100": "49b6c34cd1ea2e81c547a1632e73ce12336ea52a363fe0a0eff90c3166866397"
+  },
+  "frozen": true
+}

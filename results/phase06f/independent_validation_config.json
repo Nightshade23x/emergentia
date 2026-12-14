@@ -1,0 +1,90 @@
+{
+  "command": "evaluate",
+  "agents": 20,
+  "ttl": 12,
+  "half": 25,
+  "bonus": 1.0,
+  "out": "runs\\phase06f\\independent_validation",
+  "case": [
+    [
+      "frozen_personal",
+      "runs/phase06e/tools_best.pt",
+      "personal"
+    ],
+    [
+      "frozen_market",
+      "runs/phase06e/tools_best.pt",
+      "market"
+    ],
+    [
+      "control_native",
+      "runs/phase06f/personal20/latest.pt",
+      "personal"
+    ],
+    [
+      "control_with_market",
+      "runs/phase06f/personal20/latest.pt",
+      "market"
+    ],
+    [
+      "trained_personal",
+      "runs/phase06f/market_best.pt",
+      "personal"
+    ],
+    [
+      "trained_market",
+      "runs/phase06f/market_best.pt",
+      "market"
+    ]
+  ],
+  "seeds": [
+    76000,
+    76001,
+    76002,
+    76003,
+    76004,
+    76005,
+    76006,
+    76007,
+    76008,
+    76009,
+    76010,
+    76011,
+    76012,
+    76013,
+    76014,
+    76015,
+    76016,
+    76017,
+    76018,
+    76019
+  ],
+  "horizons": [
+    1000,
+    2000
+  ],
+  "ablate": false,
+  "wood_cost": 2,
+  "stone_cost": 1,
+  "durability": 20,
+  "torch_version": "2.15.0+cpu",
+  "stone_prices": [
+    1,
+    2,
+    4
+  ],
+  "tool_prices": [
+    2,
+    4,
+    8
+  ],
+  "new_action_bias": -3.0,
+  "checkpoint_sha256": {
+    "frozen_personal": "5fa3a22ce90391fd133158e4621fcb81ef09f978326669df7e438e3f02caa2ea",
+    "frozen_market": "5fa3a22ce90391fd133158e4621fcb81ef09f978326669df7e438e3f02caa2ea",
+    "control_native": "ab14e5abf1d409439bc61bb7b5ea8c2e8e0ddcc093cbe97cf955b7302503ed7c",
+    "control_with_market": "ab14e5abf1d409439bc61bb7b5ea8c2e8e0ddcc093cbe97cf955b7302503ed7c",
+    "trained_personal": "b30ac58ccfb49152d6b98f23a209fe90080f25a09bf74fc88f8c9b8694cae79a",
+    "trained_market": "b30ac58ccfb49152d6b98f23a209fe90080f25a09bf74fc88f8c9b8694cae79a"
+  }
+}

@@ -79,6 +79,9 @@ class ManufacturingWorld(SkillWorld):
         # Identical legacy food/wood clearing and order ageing. Then crafting,
         # then bonus extraction, then the ordinary one-unit harvest and survival.
         ProductionWorld._clear(self, actions)
+        self._produce(actions)
+
+    def _produce(self, actions):
         for i in self._craft_this_tick:
             self.craft_attempts[i] += 1
             if self.can_craft(i):

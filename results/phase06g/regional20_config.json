@@ -1,0 +1,41 @@
+{
+  "command": "train",
+  "layout": "regional",
+  "mode": "market",
+  "warm_start": "runs\\phase06f\\market_best.pt",
+  "out": "runs\\phase06g\\regional20",
+  "agents": 20,
+  "ttl": 12,
+  "half": 25,
+  "seed": 30000,
+  "horizon": 1000,
+  "rollout": 128,
+  "updates": 100,
+  "save_every": 25,
+  "bonus": 1.0,
+  "lr": 0.0001,
+  "entropy": 0.02,
+  "beta": 1.0,
+  "gae_lambda": 0.98,
+  "wood_cost": 2,
+  "stone_cost": 1,
+  "durability": 20,
+  "torch_version": "2.15.0+cpu",
+  "stone_prices": [
+    1,
+    2,
+    4
+  ],
+  "tool_prices": [
+    2,
+    4,
+    8
+  ],
+  "new_action_bias": -3.0,
+  "reference_sha256": "b30ac58ccfb49152d6b98f23a209fe90080f25a09bf74fc88f8c9b8694cae79a",
+  "jitter_fraction": 0.35,
+  "layout_rule": "resource tiles permuted along random axis; random good order",
+  "checkpoint_schema": "four-good-v1",
+  "reward": "unchanged Phase 6F",
+  "training_layout": "regional"
+}
