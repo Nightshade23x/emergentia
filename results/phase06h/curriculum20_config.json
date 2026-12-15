@@ -1,0 +1,49 @@
+{
+  "command": "train",
+  "schedule": "curriculum",
+  "mode": "market",
+  "warm_start": "runs\\phase06g\\dispersed_candidate.pt",
+  "out": "runs\\phase06h\\curriculum20",
+  "agents": 20,
+  "ttl": 12,
+  "half": 25,
+  "seed": 31000,
+  "horizon": 1000,
+  "rollout": 128,
+  "updates": 150,
+  "save_every": 25,
+  "stage_episodes": 3,
+  "bonus": 1.0,
+  "lr": 0.0001,
+  "entropy": 0.02,
+  "beta": 1.0,
+  "gae_lambda": 0.98,
+  "layout": "dispersed",
+  "wood_cost": 2,
+  "stone_cost": 1,
+  "durability": 20,
+  "torch_version": "2.15.0+cpu",
+  "stone_prices": [
+    1,
+    2,
+    4
+  ],
+  "tool_prices": [
+    2,
+    4,
+    8
+  ],
+  "new_action_bias": -3.0,
+  "reference_sha256": "f51541bbec591adcbb53c9b006dcc0de284c2fb8a66292611a01be5784132c29",
+  "curriculum_levels": [
+    0.0,
+    0.35,
+    0.65,
+    1.0
+  ],
+  "jitter_fraction": 0.35,
+  "schedule_unit": "completed_episodes",
+  "layout_rule": "prefix of deterministic tile swaps into exact Phase 6G regional map",
+  "checkpoint_schema": "four-good-v1",
+  "reward": "unchanged Phase 6F"
+}

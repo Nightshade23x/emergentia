@@ -64,8 +64,8 @@ def persistent(people,minimum):
     return eligible,focused
 
 
-def run_horizons(seed,horizons,agents,net,mode,layout,ttl,half,bonus):
-    w=RegionalWorld(WorldConfig(seed=seed,population=agents),mode,layout,ttl,True,half,bonus)
+def run_horizons(seed,horizons,agents,net,mode,layout,ttl,half,bonus,trade=True):
+    w=RegionalWorld(WorldConfig(seed=seed,population=agents),mode,layout,ttl,trade,half,bonus)
     rng=torch.Generator().manual_seed(seed+100000)
     for h in sorted(horizons):
         while w.tick<h and w.agents:
@@ -94,26 +94,27 @@ def evaluate(a):
     cfg=configuration(a)|dict(jitter_fraction=JITTER,layout_rule='resource tiles permuted along random axis; random good order',
         checkpoint_sha256={label:hashlib.sha256(Path(p).read_bytes()).hexdigest() for label,p,_ in a.case}, frozen=True)
     (a.out/'config.json').write_text(json.dumps(cfg,indent=2),encoding='utf-8')
-    rows=[]; total=len(cases)*len(a.layouts)*len(a.seeds); completed=0
+    rows=[]; trades=(True,False) if getattr(a,"ablate",False) else (True,); total=len(cases)*len(a.layouts)*len(a.seeds)*len(trades); completed=0
     with (a.out/'raw.csv').open('w',newline='',encoding='utf-8') as rf, (a.out/'agents.csv').open('w',newline='',encoding='utf-8') as af, (a.out/'tool_transfers.csv').open('w',newline='',encoding='utf-8') as tf:
         rw=aw=None
         keys=('policy','mode','layout','trade_enabled','seed','horizon')
         tw=csv.DictWriter(tf,fieldnames=[*keys,'tick','buyer','seller','price','charges','maker','tool_serial']);tw.writeheader()
         for label,net,mode in cases:
             for layout in a.layouts:
-                for seed in a.seeds:
-                    for h,r,people,transfers in run_horizons(seed,a.horizons,a.agents,net,mode,layout,a.ttl,a.half,a.bonus):
-                        prefix=dict(policy=label,mode=mode,layout=layout,trade_enabled=True,seed=seed,horizon=h)
-                        row=prefix|r;rows.append(row)
-                        if rw is None: rw=csv.DictWriter(rf,fieldnames=list(row));rw.writeheader()
-                        rw.writerow(row);rf.flush()
-                        for person in people:
-                            entry=prefix|person
-                            if aw is None:aw=csv.DictWriter(af,fieldnames=list(entry));aw.writeheader()
-                            aw.writerow(entry)
-                        af.flush();tw.writerows(prefix|t for t in transfers);tf.flush()
-                    completed+=1
-                    print(f'{completed}/{total} {label} {layout} seed={seed} survivors={r["population"]} stone={r["stone_trades"]} tools={r["tool_trades"]}',flush=True)
+                for trade in trades:
+                    for seed in a.seeds:
+                        for h,r,people,transfers in run_horizons(seed,a.horizons,a.agents,net,mode,layout,a.ttl,a.half,a.bonus,trade):
+                            prefix=dict(policy=label,mode=mode,layout=layout,trade_enabled=trade,seed=seed,horizon=h)
+                            row=prefix|r;rows.append(row)
+                            if rw is None: rw=csv.DictWriter(rf,fieldnames=list(row));rw.writeheader()
+                            rw.writerow(row);rf.flush()
+                            for person in people:
+                                entry=prefix|person
+                                if aw is None:aw=csv.DictWriter(af,fieldnames=list(entry));aw.writeheader()
+                                aw.writerow(entry)
+                            af.flush();tw.writerows(prefix|t for t in transfers);tf.flush()
+                        completed+=1
+                        print(f'{completed}/{total} {label} {layout} trade={trade} seed={seed} survivors={r["population"]} stone={r["stone_trades"]} tools={r["tool_trades"]}',flush=True)
     keys=('policy','mode','layout','trade_enabled','horizon'); summary=[]
     for key in dict.fromkeys(tuple(r[k] for k in keys) for r in rows):
         g=[r for r in rows if tuple(r[k] for k in keys)==key]
@@ -129,7 +130,7 @@ def main():
     e.add_argument('--layouts',nargs='+',choices=LAYOUTS,default=list(LAYOUTS))
     e.add_argument('--seeds',type=int,nargs='+',required=True);e.add_argument('--horizons',type=int,nargs='+',default=[1000,2000])
     e.add_argument('--agents',type=int,default=20);e.add_argument('--ttl',type=int,default=12);e.add_argument('--half',type=int,default=25);e.add_argument('--bonus',type=float,default=1.)
-    e.add_argument('--out',type=Path,required=True)
+    e.add_argument('--out',type=Path,required=True);e.add_argument('--ablate',action='store_true',help='Evaluate trade on and off on the same seeds')
     a=p.parse_args();torch.set_num_threads(1)
     if a.agents<2 or a.agents%2 or min(a.ttl,a.half,*a.horizons)<1 or not 0<=a.bonus<=2 or any(m not in MODES for _,_,m in a.case) or any(len(x)!=len(set(x)) for x in (a.seeds,a.horizons,a.layouts,[l for l,_,_ in a.case])):p.error('Invalid evaluation settings')
     evaluate(a)
