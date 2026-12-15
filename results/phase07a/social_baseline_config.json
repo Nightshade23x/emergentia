@@ -1,0 +1,80 @@
+{
+  "command": "evaluate",
+  "case": [
+    [
+      "dispersed",
+      "runs/phase06g/dispersed_candidate.pt",
+      "dispersed"
+    ],
+    [
+      "regional_same_policy",
+      "runs/phase06g/dispersed_candidate.pt",
+      "regional"
+    ],
+    [
+      "regional_adapted",
+      "runs/phase06h/regional_best.pt",
+      "regional"
+    ]
+  ],
+  "seeds": [
+    81000,
+    81001,
+    81002,
+    81003,
+    81004
+  ],
+  "horizons": [
+    1000,
+    2000
+  ],
+  "agents": 20,
+  "ttl": 12,
+  "half": 25,
+  "bonus": 1.0,
+  "out": "runs\\phase07a\\social_baseline",
+  "wood_cost": 2,
+  "stone_cost": 1,
+  "durability": 20,
+  "torch_version": "2.15.0+cpu",
+  "stone_prices": [
+    1,
+    2,
+    4
+  ],
+  "tool_prices": [
+    2,
+    4,
+    8
+  ],
+  "new_action_bias": -3.0,
+  "schema": "social-perception-v1",
+  "social_features": [
+    "present",
+    "dx",
+    "dy",
+    "health",
+    "hunger",
+    "warmth",
+    "tool_charges",
+    "unknown",
+    "move",
+    "gather",
+    "consume",
+    "order",
+    "craft",
+    "rest",
+    "wait"
+  ],
+  "slots": 4,
+  "radius": 2,
+  "checkpoint_sha256": {
+    "dispersed": "f51541bbec591adcbb53c9b006dcc0de284c2fb8a66292611a01be5784132c29",
+    "regional_same_policy": "f51541bbec591adcbb53c9b006dcc0de284c2fb8a66292611a01be5784132c29",
+    "regional_adapted": "fe1b31a41aeec83d0756fc01e91b589bbb9f5c29a081438b5f21a70320af71af"
+  },
+  "frozen": true,
+  "contact_definition": "pre-action Chebyshev distance <=2",
+  "adjacency_definition": "pre-action Manhattan distance =1",
+  "encounters_definition": "consecutive contact interval, new episode after a gap"
+}

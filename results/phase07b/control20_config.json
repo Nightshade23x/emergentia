@@ -1,0 +1,39 @@
+{
+  "command": "train",
+  "layout": "regional",
+  "agents": 20,
+  "ttl": 12,
+  "half": 25,
+  "bonus": 1.0,
+  "out": "runs\\phase07b\\control20",
+  "mode": "control",
+  "warm_start": "runs\\phase06h\\regional_best.pt",
+  "seed": 32000,
+  "horizon": 1000,
+  "rollout": 128,
+  "updates": 100,
+  "lr": 0.0001,
+  "entropy": 0.02,
+  "beta": 1.0,
+  "gae_lambda": 0.98,
+  "wood_cost": 2,
+  "stone_cost": 1,
+  "durability": 20,
+  "torch_version": "2.15.0+cpu",
+  "stone_prices": [
+    1,
+    2,
+    4
+  ],
+  "tool_prices": [
+    2,
+    4,
+    8
+  ],
+  "new_action_bias": -3.0,
+  "schema": "cooperation-v1",
+  "reference_sha256": "fe1b31a41aeec83d0756fc01e91b589bbb9f5c29a081438b5f21a70320af71af",
+  "gift_bias": -3.0,
+  "reward": "unchanged individual survival potential",
+  "gift_timing": "pre-market snapshot; one unit; no payment"
+}

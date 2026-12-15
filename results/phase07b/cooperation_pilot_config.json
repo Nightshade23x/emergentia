@@ -1,0 +1,77 @@
+{
+  "command": "evaluate",
+  "layout": "regional",
+  "agents": 20,
+  "ttl": 12,
+  "half": 25,
+  "bonus": 1.0,
+  "out": "runs\\phase07b\\cooperation_pilot",
+  "case": [
+    [
+      "frozen_control",
+      "runs/phase06h/regional_best.pt",
+      "control"
+    ],
+    [
+      "frozen_gifts",
+      "runs/phase06h/regional_best.pt",
+      "gifts"
+    ],
+    [
+      "control_native",
+      "runs/phase07b/control20/latest.pt",
+      "control"
+    ],
+    [
+      "control_with_gifts",
+      "runs/phase07b/control20/latest.pt",
+      "gifts"
+    ],
+    [
+      "trained_without_gifts",
+      "runs/phase07b/gifts20/latest.pt",
+      "control"
+    ],
+    [
+      "trained_gifts",
+      "runs/phase07b/gifts20/latest.pt",
+      "gifts"
+    ]
+  ],
+  "seeds": [
+    82000,
+    82001,
+    82002,
+    82003,
+    82004
+  ],
+  "horizons": [
+    1000,
+    2000
+  ],
+  "wood_cost": 2,
+  "stone_cost": 1,
+  "durability": 20,
+  "torch_version": "2.15.0+cpu",
+  "stone_prices": [
+    1,
+    2,
+    4
+  ],
+  "tool_prices": [
+    2,
+    4,
+    8
+  ],
+  "new_action_bias": -3.0,
+  "schema": "cooperation-v1",
+  "gift_bias": -3.0,
+  "checkpoint_sha256": {
+    "frozen_control": "fe1b31a41aeec83d0756fc01e91b589bbb9f5c29a081438b5f21a70320af71af",
+    "frozen_gifts": "fe1b31a41aeec83d0756fc01e91b589bbb9f5c29a081438b5f21a70320af71af",
+    "control_native": "1a1ccc9c867feb5a50d47e699065ce6f536a242a5281a88507b867184f10bd95",
+    "control_with_gifts": "1a1ccc9c867feb5a50d47e699065ce6f536a242a5281a88507b867184f10bd95",
+    "trained_without_gifts": "9e0285d20541aca6e0c35192c9efa29d321e667dacb046e8b0953c6d15c8ae3e",
+    "trained_gifts": "9e0285d20541aca6e0c35192c9efa29d321e667dacb046e8b0953c6d15c8ae3e"
+  }
+}

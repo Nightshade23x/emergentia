@@ -1,0 +1,51 @@
+{
+  "command": "train",
+  "layout": "regional",
+  "agents": 20,
+  "ttl": 12,
+  "half": 25,
+  "bonus": 1.0,
+  "out": "runs\\phase07c\\blind20",
+  "mode": "blind",
+  "warm_start": "runs\\phase07b\\gifts20\\latest.pt",
+  "seed": 33000,
+  "horizon": 1000,
+  "rollout": 128,
+  "updates": 100,
+  "lr": 0.0001,
+  "entropy": 0.02,
+  "beta": 1.0,
+  "gae_lambda": 0.98,
+  "wood_cost": 2,
+  "stone_cost": 1,
+  "durability": 20,
+  "torch_version": "2.15.0+cpu",
+  "stone_prices": [
+    1,
+    2,
+    4
+  ],
+  "tool_prices": [
+    2,
+    4,
+    8
+  ],
+  "new_action_bias": -3.0,
+  "schema": "private-memory-v1",
+  "reference_sha256": "9e0285d20541aca6e0c35192c9efa29d321e667dacb046e8b0953c6d15c8ae3e",
+  "memory_features": [
+    "food_stock",
+    "wood_stock",
+    "contact_ticks",
+    "encounters",
+    "contact_recency",
+    "food_received",
+    "wood_received",
+    "food_given",
+    "wood_given",
+    "trades",
+    "gift_received_recency"
+  ],
+  "reward": "unchanged individual survival potential",
+  "memory_definition": "private past contacts, gifts and trades; no same-tick leakage"
+}
