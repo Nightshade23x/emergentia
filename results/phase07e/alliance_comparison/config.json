@@ -1,0 +1,76 @@
+{
+  "case": [
+    [
+      "full",
+      "runs/phase07d/conflict20/latest.pt",
+      "full"
+    ],
+    [
+      "hostile_blind",
+      "runs/phase07d/conflict20/latest.pt",
+      "hostile_blind"
+    ],
+    [
+      "all_blind",
+      "runs/phase07d/conflict20/latest.pt",
+      "all_blind"
+    ],
+    [
+      "peaceful",
+      "runs/phase07d/conflict20/latest.pt",
+      "peaceful"
+    ]
+  ],
+  "seeds": [
+    85000,
+    85001,
+    85002,
+    85003,
+    85004,
+    85005,
+    85006,
+    85007,
+    85008,
+    85009
+  ],
+  "horizons": [
+    1000,
+    2000
+  ],
+  "agents": 20,
+  "layout": "regional",
+  "ttl": 12,
+  "half": 25,
+  "bonus": 1.0,
+  "window": 200,
+  "null_draws": 199,
+  "out": "runs\\phase07e\\alliance_comparison",
+  "wood_cost": 2,
+  "stone_cost": 1,
+  "durability": 20,
+  "torch_version": "2.15.0+cpu",
+  "stone_prices": [
+    1,
+    2,
+    4
+  ],
+  "tool_prices": [
+    2,
+    4,
+    8
+  ],
+  "new_action_bias": -3.0,
+  "schema": "emergent-association-v1",
+  "frozen": true,
+  "contact_threshold": 0.2,
+  "min_joint_fraction": 0.5,
+  "support_definition": "mutual gifts across >=2 complete windows, no hostile attempts in either direction during complete windows",
+  "association_definition": "contact >=20% of jointly lived ticks, joint exposure >=half a window; persistent over >=2 consecutive full windows",
+  "null_definition": "uniform eligible recipient of same good and observed need flag; fixed donor, tick and realized trajectory",
+  "checkpoint_sha256": {
+    "full": "b648da1c95dcb38b7548b544fbbc87cd1fe6f291cda6aa51ef5e29a0847860cb",
+    "hostile_blind": "b648da1c95dcb38b7548b544fbbc87cd1fe6f291cda6aa51ef5e29a0847860cb",
+    "all_blind": "b648da1c95dcb38b7548b544fbbc87cd1fe6f291cda6aa51ef5e29a0847860cb",
+    "peaceful": "b648da1c95dcb38b7548b544fbbc87cd1fe6f291cda6aa51ef5e29a0847860cb"
+  }
+}

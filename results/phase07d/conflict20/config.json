@@ -1,0 +1,48 @@
+{
+  "command": "train",
+  "layout": "regional",
+  "agents": 20,
+  "ttl": 12,
+  "half": 25,
+  "bonus": 1.0,
+  "out": "runs\\phase07d\\conflict20",
+  "mode": "conflict",
+  "warm_start": "runs\\phase07c\\memory_candidate.pt",
+  "seed": 34000,
+  "horizon": 1000,
+  "rollout": 128,
+  "updates": 100,
+  "lr": 0.0001,
+  "entropy": 0.02,
+  "beta": 1.0,
+  "gae_lambda": 0.98,
+  "wood_cost": 2,
+  "stone_cost": 1,
+  "durability": 20,
+  "torch_version": "2.15.0+cpu",
+  "stone_prices": [
+    1,
+    2,
+    4
+  ],
+  "tool_prices": [
+    2,
+    4,
+    8
+  ],
+  "new_action_bias": -3.0,
+  "schema": "local-conflict-v1",
+  "conflict_features": [
+    "attempts_received",
+    "attempts_made",
+    "successes_received",
+    "successes_made",
+    "last_hostility_received_recency"
+  ],
+  "conflict_action_bias": -3.0,
+  "strike_damage": 5,
+  "direct_health_floor": 1,
+  "reward": "unchanged Phase 7C individual survival potential",
+  "conflict_timing": "pre-action snapshot; gifts reserve original stock; guard; hostile debits and credits; market; survival",
+  "reference_sha256": "1e1a371c6255e5b3641e9bec5596ae6f1df52d85bae12a8d84e2c3fe98d89c51"
+}

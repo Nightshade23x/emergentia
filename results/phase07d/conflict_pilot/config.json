@@ -1,0 +1,82 @@
+{
+  "command": "evaluate",
+  "layout": "regional",
+  "agents": 20,
+  "ttl": 12,
+  "half": 25,
+  "bonus": 1.0,
+  "out": "runs\\phase07d\\conflict_pilot",
+  "case": [
+    [
+      "frozen_control",
+      "runs/phase07c/memory_candidate.pt",
+      "control"
+    ],
+    [
+      "frozen_conflict",
+      "runs/phase07c/memory_candidate.pt",
+      "conflict"
+    ],
+    [
+      "trained_control",
+      "runs/phase07d/conflict20/latest.pt",
+      "control"
+    ],
+    [
+      "trained_blind",
+      "runs/phase07d/conflict20/latest.pt",
+      "blind"
+    ],
+    [
+      "trained_conflict",
+      "runs/phase07d/conflict20/latest.pt",
+      "conflict"
+    ]
+  ],
+  "seeds": [
+    84000,
+    84001,
+    84002,
+    84003,
+    84004
+  ],
+  "horizons": [
+    1000,
+    2000
+  ],
+  "wood_cost": 2,
+  "stone_cost": 1,
+  "durability": 20,
+  "torch_version": "2.15.0+cpu",
+  "stone_prices": [
+    1,
+    2,
+    4
+  ],
+  "tool_prices": [
+    2,
+    4,
+    8
+  ],
+  "new_action_bias": -3.0,
+  "schema": "local-conflict-v1",
+  "conflict_features": [
+    "attempts_received",
+    "attempts_made",
+    "successes_received",
+    "successes_made",
+    "last_hostility_received_recency"
+  ],
+  "conflict_action_bias": -3.0,
+  "strike_damage": 5,
+  "direct_health_floor": 1,
+  "reward": "unchanged Phase 7C individual survival potential",
+  "conflict_timing": "pre-action snapshot; gifts reserve original stock; guard; hostile debits and credits; market; survival",
+  "checkpoint_sha256": {
+    "frozen_control": "1e1a371c6255e5b3641e9bec5596ae6f1df52d85bae12a8d84e2c3fe98d89c51",
+    "frozen_conflict": "1e1a371c6255e5b3641e9bec5596ae6f1df52d85bae12a8d84e2c3fe98d89c51",
+    "trained_control": "b648da1c95dcb38b7548b544fbbc87cd1fe6f291cda6aa51ef5e29a0847860cb",
+    "trained_blind": "b648da1c95dcb38b7548b544fbbc87cd1fe6f291cda6aa51ef5e29a0847860cb",
+    "trained_conflict": "b648da1c95dcb38b7548b544fbbc87cd1fe6f291cda6aa51ef5e29a0847860cb"
+  }
+}
