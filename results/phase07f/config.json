@@ -1,0 +1,36 @@
+{
+  "checkpoint": "runs\\phase07d\\conflict_candidate.pt",
+  "out": "runs\\phase07f\\resilience",
+  "seeds": [
+    86000,
+    86001,
+    86002,
+    86003,
+    86004
+  ],
+  "modes": [
+    "full",
+    "all_blind"
+  ],
+  "shocks": [
+    "control",
+    "food",
+    "wood",
+    "combined"
+  ],
+  "horizons": [
+    5000
+  ],
+  "onset": 2000,
+  "duration": 500,
+  "loss": 80,
+  "sample": 250,
+  "agents": 20,
+  "layout": "regional",
+  "ttl": 12,
+  "half": 25,
+  "bonus": 1.0,
+  "checkpoint_sha256": "b648da1c95dcb38b7548b544fbbc87cd1fe6f291cda6aa51ef5e29a0847860cb",
+  "torch_version": "2.15.0+cpu",
+  "depletion_rule": "floor(tile_stock * retained_fraction)"
+}
